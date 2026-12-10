@@ -12,6 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR.parent / "frontend" / "static" / "data" / "species-count.json"
 PAGE_SIZE = 1000
 
+load_env()
 
 def generate_species_count(supabase: Client, output_path: Path = OUTPUT_PATH) -> None:
     counts: Counter[str] = Counter()
