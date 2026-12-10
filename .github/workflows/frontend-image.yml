@@ -33,6 +33,7 @@ jobs:
           pip install geopandas==0.14.3 fiona==1.9.6 shapely==2.0.3 pandas==2.2.1 numpy==1.26.4 pyproj==3.6.1 supabase==2.31.0 python-dotenv==1.0.1
           python preparation/supa_splitter.py
           cp -r preparation/segments frontend/static/segments
+          python preparation/generate_species_count.py
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           registry: ghcr.io

@@ -145,6 +145,8 @@ Das Skript verwendet automatisch die Umgebungsvariablen aus `.env.local` (falls 
 
 > 🚨 Nach diesem Schritt solltest du im Supabase Studio (http://127.0.0.1:54323/) sehen können, dass insbesondere die `trees`-Tabelle mit Baumdaten befüllt wurde.
 
+Beim erfolgreichen Import wird außerdem `frontend/static/data/species-count.json` aus den Baumarten in Supabase neu erstellt. Die Datei wird beim Frontend-Build als statisches Asset in das Docker-Image übernommen.
+
 #### 🌍 Geo-Splitting der Baumdaten
 
 Da es in Bielefeld über 80.000 Stadtbäume gibt, wäre es technisch ineffizient, alle Baumdaten gleichzeitig in der Karte zu laden. Das würde zu langen Ladezeiten und hohem Speicherverbrauch führen – vor allem auf mobilen Geräten.
