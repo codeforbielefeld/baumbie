@@ -5,7 +5,6 @@ from tqdm import tqdm
 from supabase import create_client, Client
 import pyproj
 from utils.env import load_env
-from generate_species_count import generate_species_count
 
 # Lädt Umgebungsvariablen aus .env.local (wenn vorhanden) oder .env
 load_env()
@@ -71,5 +70,3 @@ with open(path_to_geojson) as f:
     rows = [row for row in rows if row is not None]
     for row in tqdm(rows):
         supabase.table("trees").insert(row).execute()
-
-generate_species_count(supabase)
